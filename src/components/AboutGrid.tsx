@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { ArrowUpRight, MapPin } from '@/components/slab'
+import { ArrowUpRight, MapPin, Medal, DownloadSimple } from '@/components/slab'
 import { profile } from '@/data/profile'
 
 /**
@@ -23,26 +23,10 @@ type Capability = {
 }
 
 const CAPABILITIES: Capability[] = [
-  {
-    index: '01',
-    title: 'Back-end: Java, Spring Boot, MySQL',
-    marks: [],
-  },
-  {
-    index: '02',
-    title: 'Front-end: HTML, CSS',
-    marks: [],
-  },
-  {
-    index: '03',
-    title: 'Tools: Git, GitHub, IntelliJ, VS Code',
-    marks: [GITHUB],
-  },
-  {
-    index: '04',
-    title: 'Design: Figma, Canva',
-    marks: [],
-  },
+  { index: '01', title: 'Data analytics: Python, pandas, SQL, Excel', marks: [] },
+  { index: '02', title: 'Data science: forecasting, detection rules', marks: [] },
+  { index: '03', title: 'Full stack: React, FastAPI, PostgreSQL, Docker', marks: [GITHUB] },
+  { index: '04', title: 'Design: Figma, Canva', marks: [] },
 ]
 
 export default function AboutGrid() {
@@ -54,21 +38,20 @@ export default function AboutGrid() {
           {`Hi, I’m ${profile.firstName}.`}
         </h1>
         <p className="pgrid__lede">
-          Information Technology student, building toward a career in data engineering.
+          Information Technology student, aiming for data analyst and data engineer work.
         </p>
       </header>
 
       <div className="home__glass agrid__glass">
         <div className="agrid__copy">
           <p className="agrid__lead">
-            I’m an IT student learning to build things that work.
-            <span> Java and Spring today, data engineering next.</span>
+            I’m an IT student who turns messy data into things people can use.
           </p>
 
           <p className="agrid__note">
-            <strong>Halfway through my IT course</strong>, I’m growing in back-end and{' '}
+            <strong>Third-year IT student at PUP</strong>, working part-time in data analytics, data science and{' '}
             <a className="agrid__link" href="https://github.com/MIREXELLE">
-              front-end development
+              full-stack development
             </a>
             . Outside tech I play video games, listen to music and play instruments.
           </p>
@@ -98,12 +81,12 @@ export default function AboutGrid() {
           {/* One plate, two cells sharing a mark / title / meta anatomy. */}
           <div className="agrid__bar">
             <span className="agrid__cell">
-              <span className="agrid__cell-mark agrid__cell-mark--img">
-                <img src="/placeholders/badge.svg" alt="" loading="lazy" decoding="async" />
+              <span className="agrid__cell-mark">
+                <Medal size={16} weight="fill" aria-hidden="true" />
               </span>
               <span className="agrid__cell-copy">
-                <span className="agrid__cell-title">Credential name</span>
-                <span className="agrid__cell-meta">Credential ID</span>
+                <span className="agrid__cell-title">NCIII Visual Graphic Design</span>
+                <span className="agrid__cell-meta">TESDA · 2026</span>
               </span>
             </span>
 
@@ -113,17 +96,17 @@ export default function AboutGrid() {
               </span>
               <span className="agrid__cell-copy">
                 <span className="agrid__cell-title">{profile.location}</span>
-                <span className="agrid__cell-meta">Timezone · working hours</span>
+                <span className="agrid__cell-meta">Open to remote work</span>
               </span>
             </span>
 
-            <a className="agrid__cell agrid__cell--wide" href="#">
-              <span className="agrid__cell-mark agrid__cell-mark--plain">
-                <img src="/placeholders/logo.svg" alt="" loading="lazy" decoding="async" />
+            <a className="agrid__cell agrid__cell--wide" href="/resume.pdf" download="Piol_Mirexelle_Resume.pdf">
+              <span className="agrid__cell-mark">
+                <DownloadSimple size={16} weight="fill" aria-hidden="true" />
               </span>
               <span className="agrid__cell-copy">
-                <span className="agrid__cell-title">Community or affiliation</span>
-                <span className="agrid__cell-meta">Your role there</span>
+                <span className="agrid__cell-title">Download my resume</span>
+                <span className="agrid__cell-meta">PDF, one page</span>
               </span>
               <ArrowUpRight className="agrid__cell-go" size={15} weight="bold" aria-hidden="true" />
             </a>

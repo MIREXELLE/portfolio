@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { House, FolderOpen, EnvelopeSimple, Stack, User } from '@/components/slab'
+import { House, FolderOpen, EnvelopeSimple, User } from '@/components/slab'
 import { motionReduced } from '@/lib/a11y'
 
 /**
@@ -20,9 +20,8 @@ import { motionReduced } from '@/lib/a11y'
 const TABS = [
   { label: 'Home', to: '/', Icon: House },
   { label: 'Work', to: '/projects', Icon: FolderOpen },
-  { label: 'Contact', to: '/contact', Icon: EnvelopeSimple, primary: true },
-  { label: 'Services', to: '/services', Icon: Stack },
   { label: 'About', to: '/about', Icon: User },
+  { label: 'Contact', to: '/contact', Icon: EnvelopeSimple },
 ] as const
 
 /** Scroll distance in one direction before the bar reacts, and the band at the

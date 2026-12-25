@@ -552,3 +552,29 @@
   .bento__kicker { font-size: 10.5px; }
   .bento__build-desc { font-size: 12px; }
 }
+
+/* ---------- Work cards and their dialog ---------- */
+.work-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; width: 100%; }
+.work-card { gap: 6px; align-items: flex-start; }
+.work-card__shot { width: 100%; height: auto; aspect-ratio: 1280 / 686; object-fit: cover; border-radius: 14px; margin-top: 6px; border: 1px solid var(--line); }
+@media (min-width: 700px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-card[data-id='phonix'] { grid-column: span 2; }
+}
+@media (min-width: 1100px) {
+  .work-grid { grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); height: 100%; }
+  .work-card[data-id='phonix'] { grid-column: auto; grid-row: span 2; }
+}
+.work-doc { width: min(760px, 100%); max-height: 100%; overflow-y: auto; padding: clamp(18px, 3vw, 32px); border-radius: var(--radius-card); background: var(--paper); color: var(--navy); display: flex; flex-direction: column; gap: 14px; }
+[data-theme='dark'] .work-doc { color: #F4F4ED; }
+.work-doc h2 { margin: 0; font-size: var(--fs-h3); }
+.work-doc dl { margin: 0; display: grid; gap: 4px; }
+.work-doc dt { font-weight: 600; margin-top: 8px; }
+.work-doc dd { margin: 0; }
+.work-doc img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+.work-doc .home__cta { align-self: flex-start; }
+.flow { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.flow li { display: flex; align-items: center; gap: 8px; }
+.flow li::before { content: ''; }
+.flow li + li::before { content: '→'; color: var(--muted); }
+.flow li { font-size: 13px; }
