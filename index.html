@@ -1,58 +1,286 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- viewport-fit=cover: without it every env(safe-area-inset-*) the phone
-         shell pads with is 0. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirexelle Vincent Piol | Data Analyst and Junior Data Engineer</title>
+<meta name="description" content="Data analyst and junior data engineer in Metro Manila. Data checks, drawing automation, power data analysis and web apps, with measured results.">
+<link rel="canonical" href="https://portfolio-wine-two-48.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-wine-two-48.vercel.app/">
+<meta property="og:title" content="Mirexelle Vincent Piol | Data Analyst and Junior Data Engineer">
+<meta property="og:description" content="I build the checks that catch wrong data.">
+<meta property="og:image" content="https://portfolio-wine-two-48.vercel.app/avatar.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314315c'/%3E%3Cpath d='M7 17l6 6 12-13' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #fbfcfe; --ink: #10233f; --soft: #4b5a73; --line: #d5dde9; --panel: #eef2f8;
+  --link: #1d58c4; --ok: #146c46; --flag: #94500a; --flag-bg: #fdf0db; --on-link: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1524; --ink: #e8eef8; --soft: #a9b6cc; --line: #2a3750; --panel: #141f33;
+    --link: #8db6ff; --ok: #6fd3a0; --flag: #f4bd74; --flag-bg: #3a2a12; --on-link: #0d1524;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+.wrap { max-width: 66rem; margin: 0 auto; padding: 0 1.25rem; }
+a { color: var(--link); text-underline-offset: .18em; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 6vw, 4rem); letter-spacing: -.02em; max-width: 20ch; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); letter-spacing: -.01em; }
+h3 { font-size: 1.05rem; }
+p { margin: .6rem 0 0; max-width: 64ch; }
 
-    <title>Mirexelle Vincent Piol - Data Analyst & Junior Data Engineer</title>
-    <meta name="description" content="IT student working part-time across data analytics, data science and full-stack development." />
-    <meta name="author" content="Mirexelle Vincent Piol" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <!-- The browser bar takes the page colour (--cream per theme); the inline
-         theme script below and lib/theme.ts keep it in step with the toggle.
-         Literal hex here only because this runs before any stylesheet loads. -->
-    <meta name="theme-color" content="#F4F4ED" />
-    <!-- <link rel="canonical" href="https://yoursite.com/" /> -->
+header { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between; padding-top: 1.25rem; }
+header strong { font-weight: 600; }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+.hero { display: grid; gap: 2rem; padding: clamp(2.5rem, 8vw, 5rem) 0 2.5rem; }
+.hero p { font-size: 1.2rem; color: var(--soft); max-width: 46ch; }
+.hero img { width: 11rem; border-radius: 1rem; order: -1; }
+@media (min-width: 52rem) {
+  .hero { grid-template-columns: 1fr auto; align-items: end; }
+  .hero img { width: 17rem; order: 0; }
+}
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.button { display: inline-block; max-width: 100%; overflow-wrap: anywhere; padding: .7rem 1.15rem; border-radius: .5rem; border: 2px solid var(--link); font-weight: 600; text-decoration: none; }
+.button.main { background: var(--link); color: var(--on-link); }
 
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; padding-bottom: .5rem; }
+th, td { text-align: left; vertical-align: top; padding: .8rem .9rem .8rem 0; border-top: 1px solid var(--line); }
+tbody th { font-weight: 600; width: 32%; }
 
-    <!-- The rail avatar is above the fold on every desktop route. Keep this in
-         sync with profile.avatarSrc in src/data/profile.ts. -->
-    <link rel="preload" as="image" href="/avatar.png" fetchpriority="high" media="(min-width: 1100px)" />
+section.case { padding-top: clamp(3.5rem, 8vw, 5.5rem); }
+.kind { color: var(--soft); }
+.split { display: grid; gap: 2rem; margin-top: 1.5rem; }
+@media (min-width: 52rem) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.split h3 { margin-top: 1.25rem; }
+.split h3:first-child { margin-top: 0; }
+.split p { margin-top: .25rem; }
+figure { margin: 0; padding: 1.25rem; background: var(--panel); border-radius: .75rem; }
+figcaption { color: var(--soft); font-size: .9rem; margin-top: .9rem; }
+figure.shots { padding: 0; background: none; display: grid; gap: 1rem; }
+figure.shots img { display: block; border: 1px solid var(--line); border-radius: .6rem; }
 
-    <!-- Open Graph / social share. og:image must be an absolute URL once you deploy. -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Mirexelle Vincent Piol" />
-    <meta property="og:title" content="Mirexelle Vincent Piol - Data Analyst & Junior Data Engineer" />
-    <meta property="og:description" content="IT student working part-time across data analytics, data science and full-stack development." />
-    <!-- <meta property="og:url" content="https://yoursite.com/" /> -->
-    <!-- <meta property="og:image" content="https://yoursite.com/share.png" /> -->
-    <meta name="twitter:card" content="summary_large_image" />
+.check td { text-align: right; padding-right: 0; }
+.check th { font-weight: 400; width: auto; }
+.check tr.flagged { background: var(--flag-bg); }
+.check tr.flagged th, .check tr.flagged td { padding-left: .6rem; padding-right: .6rem; font-weight: 600; color: var(--flag); }
+.note { color: var(--flag); font-weight: 500; }
 
-    <!-- Theme before first paint: no flash of the wrong palette. Default is
-         light; dark is the visitor's opt-in, persisted in localStorage. -->
-    <script>
-      (function () {
-        try {
-          document.documentElement.dataset.theme =
-            localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
-        } catch (e) {
-          document.documentElement.dataset.theme = 'light';
-        }
-        if (document.documentElement.dataset.theme === 'dark') {
-          var bar = document.querySelector('meta[name="theme-color"]');
-          if (bar) bar.setAttribute('content', '#070B14');
-        }
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+.bar { margin-top: .75rem; }
+.bar span { display: flex; justify-content: space-between; }
+.bar i { display: block; height: 1.1rem; margin-top: .25rem; border-radius: .25rem; background: var(--soft); }
+.bar.after i { background: var(--ok); }
+
+.flow { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; counter-reset: step; }
+.flow li { counter-increment: step; border: 1px solid var(--line); border-radius: .4rem; padding: .25rem .65rem; font-size: .95rem; }
+.flow li::before { content: counter(step) ". "; color: var(--soft); }
+
+svg { display: block; width: 100%; height: auto; font: 500 13px "IBM Plex Sans", system-ui, sans-serif; fill: var(--ink); }
+
+.rows { margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.rows li { display: grid; gap: .25rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+@media (min-width: 40rem) { .rows li { grid-template-columns: 12rem 1fr; } }
+.rows span { color: var(--soft); }
+.rows p { margin-top: .2rem; }
+
+footer { margin-top: clamp(3.5rem, 8vw, 5.5rem); padding: 2.5rem 0 3rem; border-top: 1px solid var(--line); }
+footer small { display: block; margin-top: 2rem; color: var(--soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <strong>Mirexelle Vincent Piol</strong>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a href="/resume.pdf" download="Piol_Mirexelle_Resume.pdf">Resume</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div>
+    <h1>I build the checks that catch wrong data.</h1>
+    <p>Data analyst and junior data engineer in Metro Manila. IT student at PUP, open to part-time and freelance work.</p>
+    <div class="actions">
+      <a class="button main" href="mailto:m.mirexellevincentc.piol@gmail.com">Email me</a>
+      <a class="button" href="/resume.pdf" download="Piol_Mirexelle_Resume.pdf">Download resume</a>
+    </div>
+  </div>
+  <img src="/avatar.png" alt="Portrait of Mirexelle Vincent Piol" width="460" height="460">
+</div>
+
+<table id="work">
+  <caption>Work and results</caption>
+  <tbody>
+    <tr><th scope="row"><a href="#bills">Bill data extraction</a></th><td>Most 100-bill evaluation sets reached 99%+ field accuracy, across 30+ bill formats.</td></tr>
+    <tr><th scope="row"><a href="#drawings">Drawing automation</a></th><td>One layout step went from 608 seconds to 9 seconds.</td></tr>
+    <tr><th scope="row"><a href="#power">Outage and generator detection</a></th><td>76% precision and 75% recall on a day held out from tuning.</td></tr>
+    <tr><th scope="row"><a href="#phonix">PHONIX reading app</a></th><td>Live web app. I led development for our capstone.</td></tr>
+  </tbody>
+</table>
+
+<section class="case" id="bills" aria-labelledby="bills-title">
+  <h2 id="bills-title">Checking what AI reads from electric bills</h2>
+  <p class="kind">Data analytics, contract work</p>
+  <div class="split">
+    <div>
+      <h3>Problem</h3>
+      <p>Bills come in many layouts. An AI model reads the values, and a wrong digit can look perfectly normal.</p>
+      <h3>What I did</h3>
+      <p>Wrote and tuned the extraction and verification rules. Scored every run against human-checked answers with Python and pandas.</p>
+      <h3>A decision that matters</h3>
+      <p>Checks compare values exactly, with no allowed margin, so a one-digit error cannot pass as close enough. A doubtful bill goes to a person.</p>
+      <h3>Tools</h3>
+      <p>Gemini, Python, pandas, Jupyter, Excel</p>
+      <h3>Limit of the number</h3>
+      <p>The accuracy figure is from the bills used for tuning, not from unseen bills.</p>
+    </div>
+    <figure>
+      <table class="check">
+        <caption>How one check works</caption>
+        <tbody>
+          <tr><th scope="row">Previous reading</th><td>12,340</td></tr>
+          <tr><th scope="row">Present reading</th><td>12,870</td></tr>
+          <tr><th scope="row">Multiplier</th><td>1</td></tr>
+          <tr class="flagged"><th scope="row">kWh read from bill</th><td>580</td></tr>
+        </tbody>
+      </table>
+      <p class="note">12,870 minus 12,340 is 530, not 580. Flagged for review.</p>
+      <figcaption>Example with made-up values.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="case" id="drawings" aria-labelledby="drawings-title">
+  <h2 id="drawings-title">Turning Excel files into engineering drawings</h2>
+  <p class="kind">Full-stack development, internship and contract work</p>
+  <div class="split">
+    <div>
+      <h3>Problem</h3>
+      <p>Making these drawings by hand takes hours.</p>
+      <h3>What I did</h3>
+      <p>Primary developer of the web app, the API and the drawing workers. The Design &amp; Engineering team uses it.</p>
+      <h3>A decision that matters</h3>
+      <p>When one object moves, the layout step rechecks only that object, not the whole sheet. Jobs run from a PostgreSQL queue that is safe to retry.</p>
+      <h3>Tools</h3>
+      <p>React, TypeScript, FastAPI, PostgreSQL, Docker, Python, ezdxf</p>
+    </div>
+    <figure>
+      <h3>Time for one layout step</h3>
+      <div class="bar"><span>Before <b>608 s</b></span><i style="width:100%"></i></div>
+      <div class="bar after"><span>After <b>9 s</b></span><i style="width:1.5%"></i></div>
+      <figcaption>Measured on one saved 31-sheet drawing.</figcaption>
+    </figure>
+  </div>
+  <ol class="flow" aria-label="How a drawing is made">
+    <li>Excel workbook</li>
+    <li>Web app and API</li>
+    <li>Job queue</li>
+    <li>Drawing worker</li>
+    <li>DWG and PDF files</li>
+  </ol>
+</section>
+
+<section class="case" id="power" aria-labelledby="power-title">
+  <h2 id="power-title">Finding power outages and generator use</h2>
+  <p class="kind">Data science, contract work</p>
+  <div class="split">
+    <div>
+      <h3>Problem</h3>
+      <p>A site loses grid power. When did it start and end, and was a generator running? The answer has to come from meter readings.</p>
+      <h3>What I did</h3>
+      <p>Found outage start and end times from 5-minute site readings with BigQuery SQL and Python, and built a rule that detects generator use.</p>
+      <h3>A decision that matters</h3>
+      <p>I scored the generator rule on a day I had not used to tune it. That keeps the result honest: 76% precision, 75% recall.</p>
+      <h3>Also</h3>
+      <p>Forecast monthly power supply and demand from public grid data, comparing XGBoost, random forest and linear regression.</p>
+      <h3>Tools</h3>
+      <p>BigQuery, SQL, Python, pandas, XGBoost, Excel</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 400 190" role="img" aria-label="Example signal: grid power drops, a generator runs for part of the outage, then grid power returns">
+        <rect x="120" y="24" width="170" height="104" style="fill:var(--flag-bg)"/>
+        <polyline fill="none" style="stroke:var(--ink)" stroke-width="2.5" stroke-linejoin="round" points="0,50 25,47 50,52 75,48 100,51 120,49 124,118 170,120 220,117 286,119 290,50 315,47 340,52 370,48 400,50"/>
+        <rect x="150" y="142" width="120" height="14" rx="3" style="fill:var(--ok)"/>
+        <text x="0" y="36">Grid power</text>
+        <text x="126" y="18" style="fill:var(--flag)">Outage starts</text>
+        <text x="292" y="18" style="fill:var(--flag)">Grid returns</text>
+        <text x="150" y="176">Generator running</text>
+      </svg>
+      <figcaption>Example signal, not data from a real site.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="case" id="phonix" aria-labelledby="phonix-title">
+  <h2 id="phonix-title">PHONIX, a phonics web app</h2>
+  <p class="kind">Capstone project, lead developer</p>
+  <div class="split">
+    <div>
+      <h3>Problem</h3>
+      <p>Teachers need to see which learners struggle with letter sounds, blending and word reading.</p>
+      <h3>What I did</h3>
+      <p>Led development. Built and deployed the learner, teacher and admin apps.</p>
+      <h3>A decision that matters</h3>
+      <p>Reading checks run on the learner's device. The app saves scores, not children's audio.</p>
+      <h3>Tools</h3>
+      <p>React, Vite, Supabase with row-level security, Vercel</p>
+      <p><a class="button" href="https://phonix-app-rho.vercel.app">Open PHONIX</a></p>
+    </div>
+    <figure class="shots">
+      <img src="/projects/phonix-learner.jpg" alt="PHONIX learner home screen with sample data" width="1280" height="686" loading="lazy">
+      <img src="/projects/phonix-teacher.jpg" alt="PHONIX teacher dashboard with sample data" width="1280" height="686" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="case" id="experience" aria-labelledby="experience-title">
+  <h2 id="experience-title">Experience and education</h2>
+  <ul class="rows">
+    <li><span>Aug to Dec 2026</span><div><h3>Data analytics and reporting, part-time contract</h3><p>Frontier Towers Associates Philippines, via Upwork. The work covers data analytics, data science and full-stack development.</p></div></li>
+    <li><span>Jul to Aug 2026</span><div><h3>IT data analytics intern, 300 hours</h3><p>Frontier Towers Associates Philippines.</p></div></li>
+    <li><span>Oct 2025</span><div><h3>Cloud intern</h3><p>Spring Valley. Deployed and fixed AWS services (EC2, S3, RDS).</p></div></li>
+    <li><span>May 2026</span><div><h3>Aid Quest, DevKada hackathon</h3><p>Member of the team that prototyped scenario-based first aid and CPR practice.</p></div></li>
+    <li><span>Expected 2027</span><div><h3>Diploma in Information Technology</h3><p>Polytechnic University of the Philippines.</p></div></li>
+    <li><span>2022 to 2024</span><div><h3>Senior high school, highest honors</h3><p>Montfort Academy, GWA 98.</p></div></li>
+    <li><span>Certifications</span><div><p>NCIII Visual Graphic Design, TESDA (2026). AWS Cloud Practitioner (2025). NCIII Programming in Java training, TESDA (2025). NCII Computer System Servicing, TESDA (2023).</p></div></li>
+    <li><span>Skills</span><div><p>SQL, BigQuery, Python, pandas, Jupyter, Excel, Plotly, XGBoost. FastAPI, PostgreSQL, Docker, Google Cloud Storage, Git. React, TypeScript, Supabase, Java.</p></div></li>
+  </ul>
+</section>
+
+</main>
+
+<footer id="contact">
+  <h2>Have data to check, or a task that repeats every week?</h2>
+  <p>Email me what you have and what you want out of it. Outside work I play video games, listen to music and play instruments.</p>
+  <div class="actions">
+    <a class="button main" href="mailto:m.mirexellevincentc.piol@gmail.com">m.mirexellevincentc.piol@gmail.com</a>
+    <a class="button" href="https://www.linkedin.com/in/mirexelle-vincent-piol-377b6a34b/">LinkedIn</a>
+    <a class="button" href="https://github.com/MIREXELLE">GitHub</a>
+    <a class="button" href="https://www.facebook.com/vincent.piol.75">Facebook</a>
+  </div>
+  <small>&copy; 2026 Mirexelle Vincent Piol</small>
+</footer>
+
+</div>
+</body>
 </html>
